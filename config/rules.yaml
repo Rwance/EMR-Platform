@@ -1,0 +1,37 @@
+version: competition-20261107
+source: 比测规范整理(1).docx 第2.2.1节
+occupancy:
+  threshold_db: 3
+  comparison: strictly_greater
+  scoring_window_s: 600
+  channels:
+    - {lower_hz: 3000000, upper_hz: 30000000, width_hz: 3000}
+    - {lower_hz: 30000000, upper_hz: 3000000000, width_hz: 25000}
+    - {lower_hz: 3000000000, upper_hz: 18000000000, width_hz: 1000000}
+  boundary_status: 半开区间暂定，1.5至3MHz未定义
+  error_limits: [0.03, 0.05, 0.10]
+  channel_credits: [1.0, 0.5, 0.3]
+  official_score_scale: null
+  stated_aggregation_divisor: 2
+field:
+  scene_vertical_extent_m: 200
+  official_vertical_spacing_m: null
+  official_scoring_height_definition: null
+  official_scoring_value_method: null
+  scene_width_m: 1000
+  scene_height_m: 1000
+  grid_size_m: 10
+  max_neighbors: 8
+  distance_power: 2
+  minimum_support_points: 3
+  require_convex_hull: true
+  scoring_error_limits_db: [3, 6]
+  scoring_credits: [0.2, 0.1]
+  scoring_cell_count: 5
+  scoring_minute_count: 10
+  scoring_minute_step_s: 60
+trajectory:
+  full_credit_distance_m: 100
+  zero_credit_distance_m: 200
+  cross_gap_interpolation: 待官方确认
+  maximum_score_tracks: 10

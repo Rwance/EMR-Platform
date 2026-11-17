@@ -1,0 +1,118 @@
+version: harogic-iqs-wav-50-scalars-1
+official_example_url: https://www.harogic.com/wp-content/uploads/2026/09/SA_Cpp_Examples.zip
+official_example_sha256: 48d93b95b25b0704c4c04b2319004c4d3aed92d453f518fa98ff2bcc951e77bd
+riff:
+  identifier: RIFF
+  form: WAVE
+  profile_chunk: prof
+  trigger_chunk: trig
+  sample_chunk: data
+  profile_payload_bytes: 356
+  profile_size_offset_bytes: 64
+  profile_values_offset_bytes: 66
+  trigger_structure_payload_bytes: 337
+  device_state_structure_payload_bytes: 52
+  packet_metadata_bytes: 405
+  maximum_metadata_bytes: 26214392
+  maximum_profile_values_bytes: 256
+  maximum_chunks: 16
+scalar_types:
+  204: '>B'
+  205: '>H'
+  206: '>I'
+  207: '>Q'
+  208: '>b'
+  209: '>h'
+  210: '>i'
+  211: '>q'
+  202: '>f'
+  203: '>d'
+positive_fixint_exclusive_maximum: 128
+negative_fixint_minimum: 224
+negative_fixint_offset: 256
+profile_fields:
+- CenterFreq_Hz
+- RefLevel_dBm
+- DecimateFactor
+- RxPort
+- BusTimeout_ms
+- TriggerSource
+- TriggerEdge
+- TriggerMode
+- TriggerLength
+- TriggerOutMode
+- TriggerOutPulsePolarity
+- TriggerLevel_dBm
+- TriggerLevel_SafeTime
+- TriggerDelay
+- PreTriggerTime
+- TriggerTimerSync
+- TriggerTimer_Period
+- EnableReTrigger
+- ReTrigger_Period
+- ReTrigger_Count
+- DataFormat
+- GainStrategy
+- Preamplifier
+- AnalogIFBWGrade
+- IFGainGrade
+- EnableDebugMode
+- ReferenceClockSource
+- ReferenceClockFrequency
+- EnableReferenceClockOut
+- SystemClockSource
+- ExternalSystemClockFrequency
+- NativeIQSampleRate_SPS
+- EnableIFAGC
+- Atten
+- DCCancelerMode
+- QDCMode
+- QDCIGain
+- QDCQGain
+- QDCPhaseComp
+- DCCIOffset
+- DCCQOffset
+- LOOptimization
+- Bandwidth
+- IQSampleRate
+- PacketCount
+- StreamSamples
+- StreamDataSize
+- PacketSamples
+- PacketDataSize
+- GainParameter
+data_formats:
+  0:
+    component_dtype: <i2
+    bits_per_component: 16
+  1:
+    component_dtype: <i4
+    bits_per_component: 32
+  2:
+    component_dtype: i1
+    bits_per_component: 8
+state_fields:
+  absolute_timestamp:
+    offset_bytes: 8
+    format: '>d'
+  latitude_deg:
+    offset_bytes: 16
+    format: '>f'
+  longitude_deg:
+    offset_bytes: 20
+    format: '>f'
+  if_overflow:
+    offset_bytes: 48
+    format: '>H'
+component_count: 2
+supported_file_part: 1
+in_phase_component_index: 1
+quadrature_component_index: 0
+impedance_ohm: 50
+milliwatts_per_watt: 1000
+filename_timezone: Asia/Shanghai
+dp_filename_pattern: '^(?P<clock>20\d{12})\.dp$'
+file_start_time_uncertainty_s: 1
+filename_pattern: (?i)^(?P<suffix>[0-9a-f]{4})_(?P<date>20\d{6})_(?P<clock>\d{6})\.part(?P<part>\d+)\.iq\.wav$
+maximum_gnss_latitude_deg: 90
+maximum_gnss_longitude_deg: 180

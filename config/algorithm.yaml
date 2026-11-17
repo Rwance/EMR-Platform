@@ -1,0 +1,213 @@
+version: calculation-field-gp-v1
+resource:
+  memory_budget_bytes: 12884901888
+  single_read_max_bytes: 16777216
+  probe_bytes: 1024
+  checkpoint_file_count: 200
+  result_page_size: 50
+  maximum_page_size: 200
+  maximum_selected_files: 32
+  default_record_limit: 16
+  maximum_record_limit: 256
+  xml_max_bytes: 262144
+  text_probe_bytes: 65536
+  xlsx_uncompressed_max_bytes: 33554432
+  xlsx_shared_string_limit: 50000
+  browser_poll_ms: 2000
+  maximum_worker_rss_bytes: 3221225472
+  plot_maximum_points: 2048
+  full_resolution_field_maximum_cells: 10000
+  text_sample_values: 16
+  unknown_header_bytes: 64
+iq:
+  window_samples: 400000
+  welch_segment_samples: 8192
+  overlap_fraction: 0.5
+  normalization_divisor: 32768
+  component_dtype: '<i2'
+  component_count: 2
+  power_db_factor: 10
+  window: hann
+  sample_rate_min_hz: 1
+  sample_rate_max_hz: 1000000000
+native:
+  milliseconds_to_nanoseconds: 1000000
+  seconds_to_nanoseconds: 1000000000
+  elevation_take_cross_code: 2
+  coordinate_divisor: 1000000
+  angle_divisor: 100
+  level_divisor: 100
+  longitude_limit_deg: 180
+  latitude_limit_deg: 90
+  loc_record_bytes: 272
+  loc_sync_offset_bytes: 8
+  loc_sync_value: 202602
+  loc_time_offset_bytes: 0
+  loc_signal_offset_bytes: 12
+  loc_position_offset_bytes: 47
+  loc_receivers_offset_bytes: 72
+  loc_receiver_stride_bytes: 40
+  loc_receiver_count: 5
+  loc_signal_struct: '<qqiI'
+  loc_position_struct: '<iiiI'
+  loc_receiver_struct: '<iiiiqiHhHB'
+  dp_header_struct: '<iiiii'
+  dp_position_struct: '<iihQH'
+  dp_header_bytes: 40
+  dp_signal_struct: '<QIhHHHBBBB'
+  dp_magic: 43948
+  dp_trailer_hex: abac0000
+  dp_altitude_divisor: 10
+  dp_maximum_signals: 65535
+  shr_file_struct: '<HHLQLLdd256sddddfLfLlllldlllllldd64s'
+  shr_sweep_struct: '<QdddB15s'
+  shr_magic: 43536
+  shr_version: 2
+  shr_maximum_bins: 4194305
+  shr_maximum_sweeps: 10000000
+  shr_sample_dtype: '<f4'
+  shr_header_fields:
+    data_offset: 3
+    sweep_count: 4
+    bins: 5
+    first_hz: 6
+    step_hz: 7
+    center_hz: 9
+    span_hz: 10
+    rbw_hz: 11
+    vbw_hz: 12
+    reference_level: 13
+    scale_code: 14
+calculation:
+  background:
+    parameter_basis: engineering_initialization_not_real_validation
+    profile_version: shr-background-floor-1
+    excluded_relative_paths:
+      - 数据源1/0828PM-1-2/发射前/SWEEP_REC_2026-08-28 16h02m17s.shr
+    checkpoint_scans: 32
+    maximum_matrix_bytes: 67108864
+    maximum_age_s: 7200
+    smoothing_bins: 129
+    time_quantile: 0.5
+    supported_scale_code: 0
+    supported_detector_code: 1
+    supported_processing_units_code: 2
+    supported_decimation_detector: 0
+    supported_decimation_type: 1
+    reference_level_tolerance_db: 0.001
+    iq_scale_formula: inverse_scale_factor_squared
+    amplitude_source: https://signalhound.com/sigdownloads/Spike/docs/html/index.html
+    noise_marker_source: https://signalhound.com/sigdownloads/Spike/docs/html/index.html
+  error_quantiles: [0.5, 0.9, 0.95]
+  maximum_field_slices: 1024
+  ingestion_progress_maximum: 80
+  frequency_support_tolerance_hz: 0.0000001
+  artifact_key_characters: 24
+  default_bandwidth_hz: 1000000
+  chunk_records: 16
+  # 600秒×100帧/秒×40个25kHz信道=240万判决；不表示该规模已通过资源验收
+  maximum_decisions: 3000000
+  maximum_observations: 200000
+  maximum_channels: 4096
+  structured_file_maximum_bytes: 33554432
+  upload_chunk_bytes: 4194304
+  maximum_import_files: 5000
+  logarithmic_power_factor: 10
+  logarithmic_field_factor: 20
+  microvolt_to_volt_db: 120
+  dbm_to_watt_db: 30
+  progress_maximum_before_publish: 99
+  minute_seconds: 60
+  field:
+    estimator: residual_gp
+    model_version: radio-map-gp-1
+    gp:
+      length_scales_m: [250, 250, 50]
+      signal_standard_deviation_db: 6
+      unknown_measurement_standard_uncertainty_db: 3
+      parameter_basis: engineering_initialization_not_field_validated
+      jitter_variance_db2: 0.00000001
+      maximum_jitter_variance_db2: 0.0001
+      jitter_multiplier: 10
+      maximum_training_points: 512
+      query_block_size: 1024
+      optimize: false
+      minimum_optimization_points: 12
+      length_scale_bounds_m: [10, 3000]
+      signal_standard_deviation_bounds_db: [0.1, 50]
+      maximum_optimizer_iterations: 100
+      optimizer_tolerance: 0.000001
+      maximum_supported_standard_deviation_db: 6
+      standard_deviation_color_limits_db: [0, 10]
+      maximum_query_points: 10000
+      minimum_vertical_span_m: 5
+      minimum_3d_points: 6
+      distance_dimensions: 2
+      extrapolation_enabled: true
+    prior:
+      reference_distance_m: 1
+      path_loss_exponent: 2
+      path_loss_exponent_bounds: [1, 6]
+      minimum_fit_points: 6
+      minimum_distance_ratio: 2
+      robust_loss: soft_l1
+      robust_scale_db: 3
+      maximum_evaluations: 200
+      maximum_source_position_uncertainty_m: 50
+      maximum_active_sources: 8
+    spatial_contract_version: field-spatial-1
+    maximum_height_layers: 32
+    maximum_receiver_distance_m: 5000
+    engineering_window_half_width_s: 15
+    same_station_conflict_limit_db: 6
+    engineering_origin_reference_height_m: 0
+    engineering_defaults:
+      antenna_gain_dbi: 0
+      cable_loss_db: 0
+      receiver_gain_db: 0
+      impedance_ohm: 50
+      free_space_impedance_ohm: 376.730313668
+      speed_of_light_m_per_s: 299792458
+      antenna_height_m: 1.5
+      polarization: unspecified_assumed
+      detector: RMS_assumed
+      clock_offset_ns: 0
+      parameter_basis: user_authorized_engineering_assumptions_not_measured_calibration
+      model: matched_isotropic_effective_aperture
+      source: https://www.ahsystems.com/resources/application-notes/how-to-use-antenna-factors
+    support_radius_m: 450
+    time_tolerance_s: 0.5
+    height_tolerance_m: 0.1
+    collinear_ratio: 0.001
+    coincident_tolerance_m: 0.00000001
+    maximum_grid_cells: 250000
+    bounds_m: [0, 0, 1000, 1000]
+    height_m: 0
+    color_limits_dbv_per_m: [-100, -20]
+  trajectory:
+    maximum_active_tracks: 256
+    maximum_fixes_per_timestamp: 256
+    speed_limit_m_per_s: 12
+    position_margin_m: 65
+    maximum_gap_s: 35
+    confirmation_hits: 3
+    ambiguity_margin: 0.2
+    acceleration_std_m_per_s2: 0.5
+    initial_velocity_variance: 100
+    mahalanobis_squared_limit: 9.21
+    unmatched_assignment_cost: 10
+    angular_residual_limit_deg: 5
+    condition_number_limit: 100000
+    bearing_time_tolerance_s: 0.5
+    maximum_combinations: 128
+    boundary_tolerance_m: 0.05
+    initialization_difference_limit_m: 100
+    angle_error_default_deg: 1
+    scoring_interpolation_maximum_gap_s: null
+  noise:
+    version: local-gamma-1
+    window_bins: 129
+    iterations: 3
+    clip_probability: 0.995
+    min_support_fraction: 0.25
+    parameter_basis: engineering_initialization_not_real_calibration

@@ -1,0 +1,13 @@
+version: scientific-field-display-1
+field:
+  palette: ['#000080', '#004cff', '#00cfff', '#00e8a2', '#b8ff00', '#ffe000', '#ff6200', '#d50000', '#800000']
+  state_palette: ['#d3d9df', '#176d68', '#2f69b5', '#d99327']
+  absolute_limits_dbv_per_m: [-100, -20]
+  minimum_color_span_db: 1
+  color_limit_step_db: 1
+  colorbar_ticks: 7
+  contour_intervals: 8
+  maximum_raster_edge_pixels: 900
+  pixels_per_cell: 6
+  cached_profiles: 32
+  parameter_basis: visualization_only_does_not_change_field_values

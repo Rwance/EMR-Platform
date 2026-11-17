@@ -1,0 +1,44 @@
+# Environments and dependency downloads
+.venv*/
+.runtime/
+.bootstrap/
+node_modules/
+*.egg-info/
+build/
+dist/
+frontend/dist/
+
+# All local inputs, generated simulations, databases and results
+data/
+data_*/
+simulation/output*/
+simulation/generated*/
+tests/real_data/
+*.sqlite*
+*.db
+*.iq
+*.wav
+*.shr
+*.dp
+*.LocDetailData
+*.TrackData
+*.mp4
+*.npy
+*.npz
+*.zip
+
+# Caches, logs, local deployment and credentials
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+deployment.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

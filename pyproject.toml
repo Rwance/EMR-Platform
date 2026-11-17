@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "em-reconstruction"
+version = "2.0.0"
+description = "Offline electromagnetic observation processing and reconstruction"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy==2.3.4", "scipy==1.16.3", "pyproj==3.7.2", "fastapi==0.121.0", "uvicorn==0.38.0", "pydantic==2.12.3", "python-multipart==0.0.20", "psutil==7.1.2", "PyYAML==6.0.3"]
+
+[project.optional-dependencies]
+trajectory = ["filterpy==1.4.5"]
+test = ["pytest==8.4.2", "httpx==0.28.1"]
+
+[project.scripts]
+emr = "emr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
