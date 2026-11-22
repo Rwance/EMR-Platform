@@ -1,0 +1,15 @@
+/* 目录归属约束：业务样式只作用于本域；公共视觉组件归shared。 */
+
+.reconstruction-workspace .workspace-tools{border:1px solid #315269;background:#102739;border-radius:7px;padding:13px;margin-bottom:12px;font-size:13px;line-height:1.6}
+.reconstruction-workspace .workspace-tools h3{font-size:15px;margin:8px 0;overflow-wrap:anywhere}.reconstruction-workspace .workspace-tools p{margin:7px 0;color:#b7d0de}.reconstruction-workspace .workspace-tools p.limited-status{color:#e4b97e}
+.reconstruction-workspace .workspace-source{display:flex;align-items:center;gap:6px}.reconstruction-workspace .workspace-source b{color:#83e2ee;font-family:Consolas,monospace}.reconstruction-workspace .history-dot{width:7px;height:7px;background:#60cede;border-radius:50%;display:inline-block}
+.reconstruction-workspace .workspace-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.reconstruction-workspace .workspace-tools button{font-size:12px;padding:6px 8px;background:#15364b;color:#d6e9f6;border:1px solid #355d71;border-radius:4px;max-width:100%}
+.reconstruction-workspace .workspace-tools button.selected{border-color:#49b5c7;color:#8aebf3;background:#194359}.reconstruction-workspace .workspace-settings-link{width:100%;margin-top:10px}.reconstruction-workspace .workspace-tools .future-target{color:#b9a7ef;font-size:12px}
+.reconstruction-workspace .workspace-tools dl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:3px;margin:8px 0}.reconstruction-workspace .workspace-tools dd{margin:0;overflow-wrap:anywhere}.reconstruction-workspace .workspace-tools dt{color:#91adbe}
+.reconstruction-workspace .linked-results{border-top:1px solid #29495d;padding-top:10px;margin-top:12px}.reconstruction-workspace .linked-results>button{display:flex;width:100%;justify-content:space-between;gap:8px;margin:4px 0}.reconstruction-workspace .linked-results small{font-family:Consolas,monospace;color:#89b4ca}
+@media(max-width:1450px){.reconstruction-workspace .workspace-tools{padding:10px}}
+.reconstruction-workspace{height:100%;width:100%;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.reconstruction-workspace>.situation-app{height:100%;width:100%;flex:1;min-height:0}
+.reconstruction-workspace .situation-app .situation-header{min-height:58px;padding:8px 18px;flex:none}
+.reconstruction-workspace .platform-title h1{font-size:17px}.reconstruction-workspace .platform-title span:last-child{font-size:12px}
+.reconstruction-workspace .legacy-container{height:100%;display:flex;flex-direction:column;min-height:0;position:relative}.reconstruction-workspace .legacy-return{flex:none;align-self:flex-start;margin:8px 15px}.reconstruction-workspace .legacy-results{flex:1;min-height:0;position:relative;overflow:hidden}.reconstruction-workspace .legacy-results>.shell{height:100%}.reconstruction-workspace .legacy-results aside{position:absolute;inset:0 auto 0 0;height:100%}.reconstruction-workspace .legacy-results main{min-height:0;height:100%;overflow:auto}

@@ -1,0 +1,29 @@
+{
+  "algorithm_version": "emr-1.0.0",
+  "threshold_db": 3.0,
+  "idw_radius_m": 450.0,
+  "idw_max_neighbors": 8,
+  "idw_power": 2,
+  "field_tolerance_s": 0.5,
+  "height_tolerance_m": 0.1,
+  "bearing_time_tolerance_s": 0.5,
+  "bearing_residual_deg": 5.0,
+  "condition_limit": 100000.0,
+  "max_combinations": 128,
+  "speed_limit_mps": 12.0,
+  "position_margin_m": 65.0,
+  "max_gap_s": 35.0,
+  "confirm_hits": 3,
+  "ambiguity_margin": 0.2,
+  "acceleration_std_mps2": 0.5,
+  "parameter_provenance": "simulation_default_not_real_calibration",
+  "scoring_max_interpolation_gap_s": 20.0,
+  "dwell_radius_m": 25.0,
+  "dwell_min_s": 20.0,
+  "extensions": {
+    "gpr": false,
+    "propagation_prior": false,
+    "position_3d": false,
+    "rts": false
+  }
+}

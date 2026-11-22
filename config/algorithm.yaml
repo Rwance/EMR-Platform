@@ -88,6 +88,10 @@ calculation:
     maximum_matrix_bytes: 67108864
     maximum_age_s: 7200
     smoothing_bins: 129
+    sensitivity_smoothing_bins: [65, 129, 257]
+    sensitivity_noise_offsets_db: [-3, 0, 3]
+    sensitivity_ratio_tolerance: 0.000000001
+    stability_quantiles: [0.1, 0.5, 0.9]
     time_quantile: 0.5
     supported_scale_code: 0
     supported_detector_code: 1
@@ -122,6 +126,8 @@ calculation:
     estimator: residual_gp
     model_version: radio-map-gp-1
     gp:
+      support_policy: local_geometry_v1
+      minimum_local_support_points: 3
       length_scales_m: [250, 250, 50]
       signal_standard_deviation_db: 6
       unknown_measurement_standard_uncertainty_db: 3

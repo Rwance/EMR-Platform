@@ -40,7 +40,7 @@ def test_missing_field_prediction_scores_zero_and_is_not_removed():
 
 def test_normalization_grid_and_score_preserve_analytic_constant_field():
     # 常数函数的解析不变量，不写成监测文件，不用于真实精度宣称
-    records=[{'record_kind':'FieldObservation','observation_id':str(index),'source_file_id':'algebra',
+    records=[{'record_kind':'FieldObservation','observation_id':str(index),'source_file_id':'algebra','station_id':'analytic-station-'+str(index),
               'time_ns':'0','frequency_hz':800e6,'bandwidth_hz':25000,'height_m':0,'height_datum':'local',
               'detector':'RMS','polarization':'vertical','value':1,'unit':'V/m','x_m':east,'y_m':north,'calibration_id':'declared'}
              for index,(east,north) in enumerate(((0,0),(20,0),(0,20),(20,20)))]

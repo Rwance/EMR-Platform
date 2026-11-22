@@ -1,0 +1,5 @@
+/* 仅维护公共字体、颜色和基础控件；禁止加入任一任务的页面选择器。 */
+:root{font-family:'Microsoft YaHei','PingFang SC',Arial,sans-serif;color:#dceaf6;background:#07121f;font-synthesis:none;font-size:14px;line-height:1.6;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a{cursor:pointer}
+button,input,select,textarea{background:#132a40;color:#dceaf6;border:1px solid #253e55;border-radius:5px;padding:7px 11px;min-width:0}
+button:hover{border-color:#52d6e8}button:disabled{opacity:.45;cursor:not-allowed}a{color:#52d6e8;text-decoration:none}small{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}label{font-size:14px}

@@ -1,4 +1,3 @@
-import os
 """第一阶段仅使用G盘实际原始资料；隔离库只保存索引和有限派生，不生成观测。
 
 对应实施依据S4：验证字段、读取边界、独立单位及参考隔离，不代表比赛精度验收。
@@ -24,7 +23,7 @@ from emr.workbench.runner import execute_workbench, verify_manifest
 from emr.workbench import runner
 from emr.workbench.table_reader import csv_rows, xlsx_rows
 
-RAW_ROOT = (Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))))
+RAW_ROOT = Path('G:/随州电磁态势实验数据')
 IQ_PATH = RAW_ROOT / '数据源1/0828PM-1-2/800M/IQREC-08-28-26-14h53m13s402.iq'
 pytestmark = pytest.mark.skipif(not IQ_PATH.exists(), reason='需要用户G盘真实资料，不生成替代数据')
 

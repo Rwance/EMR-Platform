@@ -1,4 +1,3 @@
-import os
 """场强高度契约回归。使用真实Loc及手算坐标/网格断言，不生成仿真监测数据或伪造实测校准。"""
 import copy
 from pathlib import Path
@@ -19,7 +18,7 @@ from emr.calculation.scoring import field_score
 from emr.calculation.competition_reference import validate_field_reference
 
 SECOND = 10**9
-RAW_ROOT = (Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))))
+RAW_ROOT = Path('G:/随州电磁态势实验数据')
 
 
 def vertical_definition(basis='engineering_declared'):
@@ -84,7 +83,8 @@ def test_explicit_enu_requires_matching_origin_and_does_not_replace_missing_z():
     row={'x_m':1.,'y_m':2.,'z_m':3.,'coordinate_frame':'ENU','coordinate_evidence':'unit transform',
          'coordinate_origin_lon_lat_alt':[113.5,31.8,100.]}
     assert resolve_field_position(row,[113.5,31.8,100.])['position_enu_m']==[1.,2.,3.]
-    assert resolve_field_position(row,[113.5,31.8,0.])['position_enu_m']==[1.,2.,None]
+    with pytest.raises(ValueError,match='水平ENU原点'):
+        resolve_field_position(row,[113.5,31.8,0.])
     assert resolve_field_position({**row,'z_m':None},[113.5,31.8,100.])['position_enu_m'][2] is None
 
 

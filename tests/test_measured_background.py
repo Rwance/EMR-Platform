@@ -1,4 +1,3 @@
-import os
 """实测SHR背景接入检查；使用G盘原件及数学断言，不生成仿真信号/场景。"""
 import json
 from pathlib import Path
@@ -16,7 +15,7 @@ from emr.calculation.jobs import verify_export
 from emr.workbench.runner import WorkbenchStopped
 from emr.workbench.iq_reader import iq_metadata
 
-ROOT = (Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))))
+ROOT = Path('G:/随州电磁态势实验数据')
 EXPERIMENT = ROOT/'数据源1/0828PM-1-2'
 IQ = '数据源1/0828PM-1-2/2400M/IQREC-08-28-26-16h08m55s264.iq'
 TASK_BACKGROUND = EXPERIMENT/'任务中背景信号/SWEEP_REC_2026-08-28 15h04m34s.shr'

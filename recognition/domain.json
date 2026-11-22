@@ -1,0 +1,56 @@
+{
+  "name": "未知辐射源识别分类与参数估计",
+  "rule_section": "1.1.2、2.2.1(2)",
+  "tasks": [
+    {
+      "id": "signal_identification",
+      "name": "信号识别",
+      "status": "implementation_required",
+      "inputs": [
+        "IQ或规范频谱片段",
+        "采样与时间元数据"
+      ],
+      "outputs": [
+        "SignalDetection（起止时间）",
+        "ModulationClassification",
+        "SignalType"
+      ],
+      "owner_path": "recognition/signal_identification",
+      "upstream_domain": null,
+      "upstream_task": null
+    },
+    {
+      "id": "parameter_measurement",
+      "name": "参数测量",
+      "status": "implementation_required",
+      "inputs": [
+        "信号片段或活动事件引用",
+        "频率和幅值标定"
+      ],
+      "outputs": [
+        "中心频率Hz",
+        "3dB带宽Hz",
+        "幅值及单位"
+      ],
+      "owner_path": "recognition/parameter_measurement",
+      "upstream_domain": null,
+      "upstream_task": null
+    },
+    {
+      "id": "feature_library",
+      "name": "识别精度与特征库",
+      "status": "implementation_required",
+      "inputs": [
+        "版本化自建特征库",
+        "独立标签与组委会特征库（尚未提供附件1）"
+      ],
+      "outputs": [
+        "SourceClassification",
+        "EvaluationReport"
+      ],
+      "owner_path": "recognition/feature_library",
+      "upstream_domain": null,
+      "upstream_task": null
+    }
+  ]
+}

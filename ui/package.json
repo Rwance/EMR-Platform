@@ -1,0 +1,47 @@
+{
+  "name": "emr-offline-ui",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:field-replay": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/fieldReplay.test.cjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run check:boundaries && vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:ui-logic": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/resultNavigation.test.cjs",
+    "test:geographic": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/geographicDisplay.test.cjs",
+    "test:workspace": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/workspaceLocation.test.cjs",
+    "test:field-scene": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/fieldScene.test.cjs",
+    "test:experiment": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/experimentContext.test.cjs",
+    "test:domain-time": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/domainTime.test.cjs",
+    "check:boundaries": "node tools/check-boundaries.mjs",
+    "test:boundaries": "node --test tools/boundaries.test.mjs",
+    "test:shared": "tsc src/shared/lib/domainTime.ts src/shared/lib/experimentContext.ts src/shared/lib/resultNavigation.ts src/shared/lib/workspaceLocation.ts src/shared/maps/fieldDisplay.ts src/shared/maps/fieldReplay.ts src/shared/maps/fieldScene.ts src/shared/maps/geographicDisplay.ts src/shared/maps/geographicRaster.ts --rootDir src/shared --outDir ../.cache/ui_shared_contracts --module commonjs --target ES2022 --skipLibCheck && node --test src/shared/tests/*.test.cjs",
+    "dev:reconstruction": "vite --mode reconstruction --host 127.0.0.1 --strictPort --port 5173",
+    "check:reconstruction": "node tools/check-boundaries.mjs --domain reconstruction && vue-tsc --noEmit -p tsconfig.reconstruction.json",
+    "build:reconstruction": "npm run check:reconstruction && vite build --mode reconstruction",
+    "test:reconstruction": "node --test src/modules/reconstruction/tests/*.test.mjs",
+    "dev:recognition": "vite --mode recognition --host 127.0.0.1 --strictPort --port 5174",
+    "check:recognition": "node tools/check-boundaries.mjs --domain recognition && vue-tsc --noEmit -p tsconfig.recognition.json",
+    "build:recognition": "npm run check:recognition && vite build --mode recognition",
+    "test:recognition": "node --test src/modules/recognition/tests/*.test.mjs",
+    "dev:prediction": "vite --mode prediction --host 127.0.0.1 --strictPort --port 5175",
+    "check:prediction": "node tools/check-boundaries.mjs --domain prediction && vue-tsc --noEmit -p tsconfig.prediction.json",
+    "build:prediction": "npm run check:prediction && vite build --mode prediction",
+    "test:prediction": "node --test src/modules/prediction/tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "echarts": "5.6.0",
+    "leaflet": "1.9.4",
+    "vue": "3.5.44"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.16",
+    "@types/node": "22.10.7",
+    "@vitejs/plugin-vue": "5.2.1",
+    "typescript": "5.7.3",
+    "vite": "6.4.5",
+    "vue-tsc": "3.3.14"
+  }
+}

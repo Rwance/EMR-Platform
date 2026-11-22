@@ -1,4 +1,3 @@
-import os
 """比赛口径回归。600秒与50点断言来自手算/常数场，不创建仿真监测数据集。"""
 from pathlib import Path
 import copy
@@ -14,7 +13,7 @@ from emr.calculation.scoring import field_score
 from emr.calculation.competition_result import field_submission
 
 SECOND=10**9
-RAW_ROOT=(Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))))
+RAW_ROOT=Path('G:/随州电磁态势实验数据')
 
 
 def fixed_options():

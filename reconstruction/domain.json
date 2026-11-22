@@ -1,0 +1,57 @@
+{
+  "name": "电磁态势融合重建",
+  "rule_section": "1.1.1、2.2.1(1)",
+  "tasks": [
+    {
+      "id": "occupancy",
+      "name": "频谱占用度分析与计算",
+      "status": "available",
+      "inputs": [
+        "SpectrumFrame",
+        "NoiseReference"
+      ],
+      "outputs": [
+        "OccupancyDecision",
+        "OccupancySummary",
+        "SignalEvent"
+      ],
+      "owner_path": "reconstruction/occupancy",
+      "upstream_domain": null,
+      "upstream_task": null
+    },
+    {
+      "id": "field",
+      "name": "区域场强融合",
+      "status": "available",
+      "inputs": [
+        "FieldObservation",
+        "StationPose",
+        "Calibration"
+      ],
+      "outputs": [
+        "FieldSlice",
+        "FieldGrid"
+      ],
+      "owner_path": "reconstruction/field",
+      "upstream_domain": null,
+      "upstream_task": null
+    },
+    {
+      "id": "trajectory",
+      "name": "辐射源轨迹定位",
+      "status": "available",
+      "inputs": [
+        "LocationFix 或 BearingObservation",
+        "StationPose"
+      ],
+      "outputs": [
+        "LocationFix",
+        "TrackSegment",
+        "TrackPoint"
+      ],
+      "owner_path": "reconstruction/trajectory",
+      "upstream_domain": null,
+      "upstream_task": null
+    }
+  ]
+}

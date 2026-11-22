@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@platform-modules": [
+        "src/app/registries/prediction.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/App.vue",
+    "src/main.ts",
+    "src/build.d.ts",
+    "src/app/**/*",
+    "src/shared/**/*",
+    "src/modules/prediction/**/*",
+    "vite.config.ts"
+  ],
+  "exclude": [
+    "src/app/registries/**/*.ts"
+  ]
+}

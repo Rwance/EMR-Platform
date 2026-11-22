@@ -1,1 +1,5 @@
-"""三个独立计算任务：只消费明确观测，不读取独立评分参考。依据stage2_plan第2节。"""
+"""重建历史模块名兼容；各子任务在reconstruction独立目录，接入在data/processing。"""
+from pathlib import Path
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+__path__.extend([str(_PROJECT_ROOT/'reconstruction'/name) for name in ('shared','occupancy','field','trajectory')])
+__path__.append(str(_PROJECT_ROOT/'data'/'processing'))

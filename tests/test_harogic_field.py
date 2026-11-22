@@ -1,4 +1,3 @@
-import os
 """真实源2WAV和源4DP验证：逐包标定、Parseval、接收坐标、工程时轴和质量准入。
 
 不生成测量或仿真场景；解析解/不变量只用于单元断言，不导入平台数据。
@@ -18,7 +17,7 @@ from emr.calculation.field_assumptions import align_receiver_time, apply_height_
 from emr.calculation.field_frequency import received_band_observation
 from emr.calculation.api import validate_options
 
-RAW_ROOT = (Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))))
+RAW_ROOT = Path('G:/随州电磁态势实验数据')
 WAVE_FILES = list((RAW_ROOT / '数据源2').glob('**/0046_20260828_144500.part1.iq.wav'))
 DP_FILES = list((RAW_ROOT / '数据源4').glob('**/20260828144504.dp'))
 pytestmark = pytest.mark.skipif(not WAVE_FILES or not DP_FILES, reason='缺G盘真实原件，不生成替代数据')

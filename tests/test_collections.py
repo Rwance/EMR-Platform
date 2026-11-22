@@ -1,4 +1,3 @@
-import os
 """Current real-import workflow. Temporary fixtures are removed after this run."""
 import json,hashlib,struct,zipfile
 from pathlib import Path
@@ -64,7 +63,7 @@ def test_noise_missing_region_is_not_zero():
     assert np.isnan(n).all()
 
 def test_shr_actual_header_and_frequency_support():
-    paths=list((Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))) / '数据源1/0828PM-1-2/发射前').glob('*14h12m20s.shr'))
+    paths=list(Path('G:/随州电磁态势实验数据/数据源1/0828PM-1-2/发射前').glob('*14h12m20s.shr'))
     if not paths:pytest.skip('真实SHR路径不可访问')
     h=header(paths[0]);r,v=sweep(paths[0],h,0)
     assert h['sweep_count']==460 and h['bins']==153576
@@ -76,7 +75,7 @@ def test_shr_rejects_zero_header(tmp_path):
     with pytest.raises(ValueError,match='签名'):header(f)
 
 def test_real_high_resolution_shr_not_rejected_by_arbitrary_bin_cap():
-    files=list((Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))) / '数据源1/0828PM-1-2/3400M').glob('*14h51m27s.shr'))
+    files=list(Path('G:/随州电磁态势实验数据/数据源1/0828PM-1-2/3400M').glob('*14h51m27s.shr'))
     if not files:pytest.skip('真实高分辨率SHR不可访问')
     h=header(files[0]);assert h['bins']==2097153 and h['sweep_count']==40
     r,v=sweep(files[0],h,39);assert len(v)==2097153

@@ -5,7 +5,7 @@ from pathlib import Path
 import socket
 import pytest
 
-specification=importlib.util.spec_from_file_location('platform_launcher',Path(__file__).resolve().parents[1]/'run_platform.py')
+specification=importlib.util.spec_from_file_location('platform_launcher',Path(__file__).resolve().parents[1]/'runtime'/'launcher.py')
 launcher=importlib.util.module_from_spec(specification)
 specification.loader.exec_module(launcher)
 

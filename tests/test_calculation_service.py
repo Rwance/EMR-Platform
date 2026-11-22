@@ -1,4 +1,3 @@
-import os
 """使用用户G盘原件验证导入→任务→恢复→结果→导出；不生成观测数据集。"""
 from pathlib import Path
 import json
@@ -13,7 +12,7 @@ from emr.calculation import engine
 from emr.calculation.jobs import verify_export
 from emr.workbench.runner import WorkbenchStopped
 
-RAW_ROOT=(Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))))
+RAW_ROOT=Path('G:/随州电磁态势实验数据')
 IQ_PATH='数据源1/0828PM-1-2/800M/IQREC-08-28-26-14h53m13s402.iq'
 pytestmark=pytest.mark.skipif(not (RAW_ROOT/IQ_PATH).exists(),reason='需要G盘真实原件，不生成替代数据')
 

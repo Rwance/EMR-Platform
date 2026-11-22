@@ -1,4 +1,3 @@
-import os
 """真实Loc场强适配回归。原始观测来自G盘，工程参数仅按用户授权模型使用。"""
 from pathlib import Path
 import json
@@ -14,7 +13,7 @@ from emr.calculation.field_receiver import expand_loc_receivers, engineering_cal
 from emr.calculation.field_planning import slice_plans
 from emr.calculation.jobs import verify_export
 
-ROOT = (Path(os.environ.get('EMR_TEST_RAW_ROOT', str(Path(__file__).parent / 'real_data'))))
+ROOT = Path('G:/随州电磁态势实验数据')
 LOCATIONS = sorted((ROOT/'数据源4').glob('**/10000000026/20260827.LocDetailData'))
 pytestmark = pytest.mark.skipif(not LOCATIONS, reason='需G盘真实Loc，不生成替代观测')
 
@@ -51,7 +50,8 @@ def test_provided_calibration_is_scoped_and_ambiguous_profiles_are_rejected():
     receiver = actual_receivers()[0]
     # 此处仅验证接口与单位约束，数值不是设备实测校准，不写入平台正式数据
     calibration = {'calibration_id':'contract','station_id':receiver['station_id'],
-                   'frequency_low_hz':receiver['frequency_hz'],'frequency_high_hz':receiver['frequency_hz']+1,
+                   'frequency_low_hz':receiver['frequency_hz']-receiver['bandwidth_hz']/2,
+                   'frequency_high_hz':receiver['frequency_hz']+receiver['bandwidth_hz']/2,
                    'valid_start_ns':str(int(receiver['time_ns'])-1),'valid_end_ns':str(int(receiver['time_ns'])+1),
                    'measurement_definition':{'height_m':1.5,'height_datum':'AGL','polarization':'vertical','detector':'RMS',
                        'time_sync_evidence':'contract check only','clock_offset_ns':0,'time_uncertainty_s':.1}}
@@ -109,7 +109,8 @@ def test_calibration_clock_correction_precedes_validity_range_check():
     receiver = actual_receivers()[0]
     offset_ns = 8*3600*10**9
     calibration = {'calibration_id':'time-contract','station_id':receiver['station_id'],
-        'frequency_low_hz':receiver['frequency_hz'],'frequency_high_hz':receiver['frequency_hz']+1,
+        'frequency_low_hz':receiver['frequency_hz']-receiver['bandwidth_hz']/2,
+        'frequency_high_hz':receiver['frequency_hz']+receiver['bandwidth_hz']/2,
         'valid_start_ns':str(int(receiver['time_ns'])+offset_ns-1),
         'valid_end_ns':str(int(receiver['time_ns'])+offset_ns+1),
         'measurement_definition':{'clock_offset_ns':offset_ns,'time_sync_evidence':'contract check only','time_uncertainty_s':.1}}

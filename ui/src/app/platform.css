@@ -1,0 +1,14 @@
+/* 目录归属约束：业务样式只作用于本域；公共视觉组件归shared。 */
+.experiment-platform{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#081927;color:#d7e9f4;font:14px 'Microsoft YaHei',sans-serif}
+.experiment-header{height:54px;flex:none;display:flex;align-items:center;gap:12px;margin:0;padding:0 20px;background:#0d2131;border-bottom:1px solid #26465a}
+.experiment-header>strong{white-space:nowrap;font-size:17px;margin-right:5px}.experiment-header>label{display:flex;flex-direction:row;align-items:center;gap:10px;white-space:nowrap}
+.experiment-header select{max-width:320px;width:27vw;background:#102d40;color:#e2f1fa;border:1px solid #396073;border-radius:4px;padding:7px}
+.experiment-header button,.experiment-modes button{width:auto;flex:none;background:#123246;color:#c9e3f3;border:1px solid #31576c;padding:7px 11px;border-radius:4px}
+.experiment-scope{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9fbcca;font-size:12px;margin-left:auto}
+.experiment-modes{height:40px;flex:none;display:flex;gap:8px;align-items:center;padding:0 20px;background:#0b1d2c;border-bottom:1px solid #26465a}
+.experiment-modes button{border-color:transparent;background:transparent;padding:6px 18px}.experiment-modes button.selected{background:#174056;color:#8eeaf5;border-color:#368ba1}
+.experiment-modes>span{font-size:12px;color:#97b8c9;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.experiment-modes>span.warning{color:#e4b576}.workspace-connection{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9c805e;margin-right:8px}.workspace-connection.online{background:#63ceb8}
+.experiment-error{flex:none;padding:8px 18px;color:#ffd1b5;margin:0}.experiment-loading{padding:35px}
+.experiment-editor{display:flex;flex-direction:column;gap:18px;padding:12px;color:#c2d9e6;line-height:1.7}.experiment-editor label{display:flex;flex-direction:column;gap:7px}.experiment-editor input,.experiment-editor select{background:#102b3c;color:#e3f1fa;border:1px solid #3a6075;padding:9px;width:100%;min-width:0}.experiment-editor button{padding:10px;background:#185067;color:#d9f6fc;border:1px solid #40889a}
+@media(max-width:1450px){.experiment-header{padding:0 14px;gap:8px}.experiment-header>strong{font-size:14px}.experiment-header select{max-width:260px}.experiment-header button{font-size:12px;padding:7px}.experiment-scope{max-width:280px;font-size:11px}.experiment-modes{padding:0 14px;gap:5px}.experiment-modes button{padding:6px 12px;font-size:13px}.experiment-modes>span{max-width:370px}}
+.platform-body{flex:1;min-height:0;display:flex;overflow:hidden}.standalone-notice{margin-left:auto;color:#8ea7bd;font-size:13px}.experiment-editor label{display:flex;flex-direction:column;gap:7px}.experiment-editor button{align-self:flex-start}

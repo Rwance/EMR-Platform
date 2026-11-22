@@ -1,0 +1,56 @@
+{
+  "name": "短时电磁态势预测",
+  "rule_section": "1.1.3、2.2.1(3)",
+  "tasks": [
+    {
+      "id": "occupancy",
+      "name": "频谱占用度预测",
+      "status": "explicit_baseline_available_accuracy_unverified",
+      "inputs": [
+        "对应历史占用时序及覆盖率"
+      ],
+      "outputs": [
+        "截止后+1～+5分钟占用率"
+      ],
+      "owner_path": "prediction/occupancy",
+      "upstream_domain": "reconstruction",
+      "upstream_task": "occupancy"
+    },
+    {
+      "id": "field",
+      "name": "区域场强预测",
+      "status": "explicit_baseline_available_accuracy_unverified",
+      "inputs": [
+        "对应历史有效场强网格及掩码"
+      ],
+      "outputs": [
+        "截止后+1～+5分钟原高度层场强网格"
+      ],
+      "owner_path": "prediction/field",
+      "upstream_domain": "reconstruction",
+      "upstream_task": "field"
+    },
+    {
+      "id": "trajectory",
+      "name": "辐射源运动轨迹预测",
+      "status": "explicit_baseline_available_accuracy_unverified",
+      "inputs": [
+        "对应历史分段轨迹与坐标定义"
+      ],
+      "outputs": [
+        "截止后+1～+5分钟位置与模型不确定性"
+      ],
+      "owner_path": "prediction/trajectory",
+      "upstream_domain": "reconstruction",
+      "upstream_task": "trajectory"
+    }
+  ],
+  "horizons_minutes": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "seconds_per_minute": 60
+}
