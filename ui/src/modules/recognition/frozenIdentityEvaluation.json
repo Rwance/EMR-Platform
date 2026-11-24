@@ -1,0 +1,23 @@
+{
+  "experiment_version": "identity_confidence_stage3/candidate_evidence_v3",
+  "method": "evidence_v3__beta",
+  "data_category": "synthetic_controlled",
+  "frozen_at": "2026-11-24T13:00:27.105067+00:00",
+  "top1": {
+    "value": 0.9111111111111111,
+    "correct": 328,
+    "total": 360,
+    "display": "91.11%"
+  },
+  "accepted": {
+    "value": 0.7005988023952096,
+    "correct": 117,
+    "total": 167,
+    "display": "70.06%"
+  },
+  "real_identity_accuracy": "not_evaluable",
+  "source_file": "F:\\emitter_detection\\outputs\\identity_confidence_stage3\\candidate_evidence_v3\\evaluation_completed.json",
+  "source_sha256": "61a6d4d0597136d4316cedb60a2c27c8b89405ca6698b776b20b7115646c99ae",
+  "model_sha256": "ef46ebcb3ad75f31ce318b8d2ba67d2e56d2b9f071cd34d3e9f85aae88e701f8",
+  "report_source": "F:\\emitter_detection\\outputs\\identity_confidence_stage3\\final_recommendation.md"
+}
