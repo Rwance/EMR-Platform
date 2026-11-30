@@ -27,6 +27,3 @@ deployment.json
 .env.*
 !.env.example
 release-output/
-
-# 轨迹重建运行产物（十宫格图 + 2s 采样 CSV），不入库
-reconstruction/track/output/
