@@ -23,8 +23,8 @@ export const algorithmDescriptions = {
   accuracy: {
     title: '识别精度',
     name: '合成研究：BPSK盲重建 + 登记代理匹配 / LightGBM排序；真实IQ：SQL频率候选关联',
-    flow: '合成IQ → BPSK盲重建 / LightGBM登记排序 → 候选支持与独立接受判定 → 设备ID；真实IQ实测RF → SQL参考库 → StationID候选',
-    role: 'BPSK盲重建估计符号节奏与组合压缩代理，按登记原型距离排序；其他适用场景使用LightGBM Ranker。两个LightGBM配对模型提供候选支持，身份排序与接受判定分开。',
+    flow: '合成IQ → BPSK盲重建 / LightGBM登记排序 → 候选支持模型 → 闭集Top-1设备ID；真实IQ特征 → SQL参考库检索 → 频差排序 → 闭集Top-1 StationID',
+    role: 'BPSK盲重建估计符号节奏与组合压缩代理，按登记原型距离排序；其他适用场景使用LightGBM Ranker。两个LightGBM配对模型提供候选支持。闭集决策保留原排名，有效事件有候选即输出第一名，不经过unknown身份拒识。',
     input: '合成实验为复数IQ及独立设备登记库；真实路线为已有IQ实测参数与SQL固定/移动目标参考记录。',
     output: '合成输出sim_device设备ID；真实输出Top-1/2/3 StationID候选及未验证状态。328/360为拒识前已知录波的第一候选正确比例。',
     note: '91.11%属于独立合成测试，不是StationID真实准确率。真实候选按频差排序、同频保留竞争，第一名不代表身份确认。历史4维累积量/KNN/协方差相位仅作基线，不冒充当前方法。',

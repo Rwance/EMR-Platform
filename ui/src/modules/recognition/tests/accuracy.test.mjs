@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {identityResults,presentationDetails,identityCSV} from '../identityResults.ts';
 import {algorithmDescriptions,algorithmFor} from '../algorithmDescriptions.ts';
-const event={event_key:'backend-key',source_event_key:'e2e::one',event_id:'one',iq_file:'F:\\actual.iq',experiment_version:'e2e',identity_state:'candidate_unverified'};
-test('two frozen metrics retain source values and cohort, never current IQ accuracy',()=>{
+const event={measured_center_frequency_hz:3300e6,event_key:'backend-key',source_event_key:'e2e::one',event_id:'one',iq_file:'F:\\actual.iq',experiment_version:'e2e',identity_state:'candidate_unverified'};
+test('frozen Top-1 retains its source cohort, never current IQ accuracy',()=>{
  const value=JSON.parse(readFileSync(new URL('../frozenIdentityEvaluation.json',import.meta.url),'utf8'));
  assert.equal(value.method,'evidence_v3__beta');assert.equal(value.data_category,'synthetic_controlled');
  assert.equal(value.top1.display,'91.11%');assert.equal(value.top1.correct,328);assert.equal(value.top1.total,360);
